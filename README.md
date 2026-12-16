@@ -1,27 +1,107 @@
-# DisasterAidFrontend
+# DisasterAid Frontend
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.2.21.
+Angular web application for DisasterAid, a platform focused on disaster-response information, incident reporting, opportunities and coordination workflows.
 
-## Development server
+This repository is the frontend component of the [DisasterAid project](https://github.com/yassin-esprit/disaster-aid-backend). The project also has an [infrastructure overview](https://github.com/yassin-esprit/disasteraid-infra).
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## Project at a glance
 
-## Code scaffolding
+| Area | Technologies |
+|---|---|
+| Framework | Angular 18 |
+| Language | TypeScript |
+| UI components | Angular Material, Angular CDK |
+| Reactive programming | RxJS |
+| Realtime messaging | STOMP.js, SockJS |
+| Styling | SCSS, Tailwind CSS |
+| Unit testing | Jasmine, Karma |
+| Build tooling | Angular CLI |
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## Application areas
 
-## Build
+The route configuration and source tree include the following application areas:
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+- **Public access:** landing page, login, registration and password recovery.
+- **Identity and profiles:** authenticated profile views and social-login callback handling.
+- **Incident response:** incident reporting, alerts map and emergency dashboard.
+- **Coordination:** opportunities, resources, skills and coordination-related modules.
+- **Communication:** chat, conversations, messages and notifications.
+- **Administration and insights:** user management, analytics, organisation dashboard, hours, reviews and gamification.
 
-## Running unit tests
+Some routes are protected by an authentication guard. Several feature areas are loaded lazily to keep the application modular.
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## Project structure
 
-## Running end-to-end tests
+A simplified view of the source tree:
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+```text
+src/app/
+├── core/                  # Shared models, guards, interceptors and services
+├── layouts/               # Authenticated and role-oriented layouts
+├── modules/
+│   ├── communication/
+│   ├── coordination/
+│   ├── evacuation/
+│   ├── identity/
+│   ├── incident/
+│   ├── opportunity/
+│   ├── resource/
+│   ├── reviews/
+│   ├── skills/
+│   └── ...
+└── pages/                 # Landing, authentication, dashboards and profiles
+```
 
-## Further help
+## Prerequisites
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Node.js compatible with Angular 18
+- npm
+- Git
+
+## Getting started
+
+Clone the repository and install the locked dependencies:
+
+```bash
+git clone https://github.com/yassin-esprit/disaster-aid-frontend.git
+cd disaster-aid-frontend
+npm ci
+```
+
+Configure the backend API endpoint in the appropriate Angular environment configuration before running the application.
+
+Start the development server:
+
+```bash
+npm start
+```
+
+Open [http://localhost:4200](http://localhost:4200).
+
+## Available scripts
+
+| Command | Purpose |
+|---|---|
+| `npm start` | Start the Angular development server |
+| `npm run build` | Build the application |
+| `npm run watch` | Build in watch mode |
+| `npm test` | Run unit tests |
+
+## Backend integration
+
+The frontend communicates with the DisasterAid backend for application data and identity-related workflows. Realtime communication dependencies are present for messaging features.
+
+See the [backend repository](https://github.com/yassin-esprit/disaster-aid-backend) for API implementation and local backend configuration.
+
+## Security and configuration
+
+Do not commit access tokens, private API keys or environment-specific secrets. Keep deployment-specific endpoints and credentials out of source control. Client-side environment values are bundled into the browser and must never be treated as secret storage.
+
+## Related repositories
+
+- [DisasterAid Backend](https://github.com/yassin-esprit/disaster-aid-backend)
+- [DisasterAid Infrastructure Overview](https://github.com/yassin-esprit/disasteraid-infra)
+
+## Project status
+
+This documentation reflects the routes, modules and dependencies currently present in the repository. It does not claim that every listed feature has been independently tested or is deployed to a production environment.
